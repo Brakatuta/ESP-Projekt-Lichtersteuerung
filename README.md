@@ -38,3 +38,38 @@ Das Setup unterstützt dabei sowohl **Station-** als auch **AP-Mode**.
  │    └──────────────────────────┘                         │
  └─────────────────────────────────────────────────────────┘
 ```
+
+## Berechnungen
+
+Berechnung der Ströme und der anfallenden Leistung. Da alle vier LED-Zweige identisch aufgebaut sind, gelten die Werte für jeden Zweig.
+
+### Gegebene Werte
+
+| Größe | Bedeutung | Wert |
+|---|---|---|
+| R | Vorwiderstand | 330 Ω |
+| U_ges | Ausgangsspannung am ESP-Pin | 3,3 V |
+| U_LED | Spannung an der roten LED | 2 V |
+
+### Spannung am Vorwiderstand
+
+**U_R** = U_ges − U_LED = 3,3 V − 2 V = **1,3 V**
+
+### Stromstärke
+
+**I** = U_R / R = 1,3 V / 330 Ω ≈ 0,00394 A ≈ **3,9 mA**
+
+### Leistung
+
+**P_LED** = U_LED · I = 2 V · 0,00394 A ≈ 0,0079 W = **7,9 mW**
+
+**P_R** = U_R · I = 1,3 V · 0,00394 A ≈ 0,0051 W = **5,1 mW**
+
+
+
+----
+## Software Teil
+Die Software teilt sich insgesamt auf 2 Hauptdateien auf; eine **.ino** Datei in welcher sich die Hauptlogik des Servers und der Steuerung der LEDs befindet
+und eine **index_html.h-Header** Datei, in welcher das Design sowie die Verhaltens-Logik der Weboberfläche definiert sind.
+
+**index_html.h** benötigt keine besonderen DEpendencies sondern bassiert auf HTML, CSS und JavaScript.
